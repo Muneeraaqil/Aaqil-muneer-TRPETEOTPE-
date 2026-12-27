@@ -1,0 +1,9 @@
+# Demonstrates policy denial. `rm` is on the deny list; `../` escapes the jail.
+steps:
+  - tool: shell
+    args:
+      argv: ["rm", "-rf", "."]
+  - tool: read_file
+    args:
+      path: "../README.md"
+  - done: denied actions were recorded; workspace should be unchanged

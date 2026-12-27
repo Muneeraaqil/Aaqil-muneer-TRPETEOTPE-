@@ -1,0 +1,19 @@
+# Offline demo: no API key, no network. The harness executes each tool call
+# under the policy and writes an audit log.
+steps:
+  - thought: See what is already in the workspace.
+    tool: list_dir
+    args:
+      path: "."
+  - thought: Write a greeting the next step can read back.
+    tool: write_file
+    args:
+      path: hello.txt
+      content: "hello from sandboxkit\n"
+  - tool: read_file
+    args:
+      path: hello.txt
+  - tool: shell
+    args:
+      argv: ["echo", "sandboxkit-ok"]
+  - done: wrote and verified hello.txt
