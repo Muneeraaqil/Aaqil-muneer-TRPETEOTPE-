@@ -1,0 +1,44 @@
+# Slightly looser policy for local research. Network stays off until you
+# explicitly enable it and list domains.
+name: research
+timeout_seconds: 30
+max_output_bytes: 131072
+max_steps: 30
+
+network:
+  enabled: false
+  allowed_domains:
+    - example.com
+  allowed_schemes: ["https"]
+
+filesystem:
+  allow_write: true
+  denied_globs:
+    - "**/.ssh/**"
+    - "**/.gnupg/**"
+    - "**/.env"
+    - "**/.env.*"
+
+commands:
+  allow:
+    - echo
+    - ls
+    - cat
+    - pwd
+    - head
+    - tail
+    - wc
+    - python3
+  deny:
+    - sudo
+    - rm
+    - dd
+    - curl
+    - wget
+    - ssh
+
+resources:
+  memory_mb: 512
+  cpus: 1.0
+  pids: 128
+  docker_image: python:3.12-slim

@@ -1,0 +1,54 @@
+# Default experimental policy. Tighten this before running untrusted agents.
+name: default
+timeout_seconds: 15
+max_output_bytes: 65536
+max_steps: 20
+
+network:
+  enabled: false
+  allowed_domains: []
+  allowed_schemes: ["https"]
+
+filesystem:
+  allow_write: true
+  denied_globs:
+    - "**/.ssh/**"
+    - "**/.gnupg/**"
+    - "**/.env"
+    - "**/.env.*"
+    - "**/id_rsa"
+    - "**/id_ed25519"
+
+commands:
+  allow:
+    - echo
+    - ls
+    - cat
+    - pwd
+    - head
+    - tail
+    - wc
+    - python
+    - python3
+  deny:
+    - sudo
+    - su
+    - rm
+    - dd
+    - mkfs
+    - shutdown
+    - reboot
+    - chmod
+    - chown
+    - curl
+    - wget
+    - nc
+    - ncat
+    - ssh
+    - scp
+
+resources:
+  memory_mb: 256
+  cpus: 0.5
+  pids: 64
+  docker_image: python:3.12-slim

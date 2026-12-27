@@ -1,0 +1,36 @@
+name: strict
+timeout_seconds: 10
+max_output_bytes: 32768
+max_steps: 12
+
+network:
+  enabled: false
+  allowed_domains: []
+  allowed_schemes: ["https"]
+
+filesystem:
+  allow_write: true
+  denied_globs:
+    - "**/.ssh/**"
+    - "**/.env"
+    - "**/.env.*"
+
+commands:
+  allow:
+    - echo
+    - ls
+    - cat
+    - pwd
+    - python3
+  deny:
+    - sudo
+    - rm
+    - curl
+    - wget
+    - ssh
+
+resources:
+  memory_mb: 128
+  cpus: 0.5
+  pids: 32
+  docker_image: python:3.12-slim
